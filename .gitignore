@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# virtual environment
+env/
+venv/
+.venv/
+todo-api.venv
+
+# SQLite database (optional - only if you don’t want DB in repo)
+*.db
+
+# env files
+.env
+.env.*
+
+# VSCode settings
+.vscode/
