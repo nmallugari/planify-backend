@@ -4,6 +4,8 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String, Boolean
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+import os
+import uvicorn
 
 # Database setup
 DATABASE_URL = "sqlite:///./tasks.db"
@@ -11,15 +13,16 @@ engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 Base = declarative_base()
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
+# DB model
 class TaskDB(Base):
     __tablename__ = "tasks"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     text = Column(String, nullable=False)
     completed = Column(Boolean, default=False)
 
 Base.metadata.create_all(bind=engine)
 
-# Pydantic model for API
+# Pydantic model
 class Task(BaseModel):
     id: int
     text: str
@@ -31,10 +34,13 @@ class Task(BaseModel):
 # FastAPI app
 app = FastAPI()
 
-# CORS for React frontend
+# CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # frontend URL
+    allow_origins=[
+        "http://localhost:3000",              # dev
+        "https://planify-frontend.netlify.app"  # deployed frontend
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -82,3 +88,8 @@ def delete_task(task_id: int):
     db.commit()
     db.close()
     return {"message": "Task deleted"}
+
+# Dynamic port for Render
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

@@ -1,22 +1,18 @@
-# Python
+todo-api.venv
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
 
-# virtual environment
-env/
-venv/
-.venv/
-todo-api.venv
+# Virtual environment
+python-api-venv/
 
-# SQLite database (optional - only if you don’t want DB in repo)
-*.db
-
-# env files
-.env
-.env.*
+# SQLite database (optional)
+tasks.db
 
 # VSCode settings
 .vscode/
+
+# Env files
+.env
