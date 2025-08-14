@@ -39,7 +39,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",              # dev
-        "https://planify-frontend.netlify.app"  # deployed frontend
+        "https://sparkly-lokum-0b7316.netlify.app"  # deployed frontend
     ],
     allow_credentials=True,
     allow_methods=["*"],
